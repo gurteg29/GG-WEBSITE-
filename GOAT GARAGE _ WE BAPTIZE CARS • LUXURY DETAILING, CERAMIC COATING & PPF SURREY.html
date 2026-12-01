@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)https://goatgarage.ca/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOAT GARAGE | WE BAPTIZE CARS • LUXURY DETAILING, CERAMIC COATING &amp; PPF SURREY</title>
+  <style>
+    :root {
+      --bg: #08080A;
+      --card: #14141A;
+      --gold: #D4AF37;
+      --gold2: #F3D06B;
+      --text: #F5F5F7;
+      --muted: #A1A1AA;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      text-transform: uppercase;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 78px;
+    }
+    h1, h2, h3, .disp {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.8px;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, select, input { font-family: inherit; border: none; outline: none; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+    .gold { color: var(--gold); }
+    .gold-bg {
+      background: linear-gradient(135deg, #D4AF37, #F3D06B, #B8860B);
+      color: #08080A;
+      font-weight: 800;
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF3B0 50%, #D4AF37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 8px rgba(212,175,55,0.4)); }
+      50% { transform: translateY(-3px); filter: drop-shadow(0 0 16px rgba(212,175,55,0.75)); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+    }
+    .btn {
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: inline-block;
+      text-align: center;
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-out { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
+    .btn-out:hover { background: var(--gold); color: #08080A; }
+
+    /* Progress Bar & Header */
+    #scroll-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #D4AF37, #F3D06B);
+      width: 0%; z-index: 99;
+    }
+    .topbar { background: #101014; border-bottom: 1px solid #222; font-size: 11px; padding: 7px 0; color: #D4D4D8; }
+    .flex-b { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 8, 10, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      height: 52px; width: auto; object-fit: contain;
+      animation: floatLogo 3.5s ease-in-out infinite;
+    }
+    .brand-photo {
+      width: 74px; height: 48px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-photo img {
+      width: 100%; height: 100%; object-fit: contain;
+      mix-blend-mode: lighten; filter: contrast(1.18) brightness(1.08);
+    }
+    .nav { display: flex; gap: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    .nav a:hover { color: var(--gold); }
+
+    /* Hero & Dropdown Select */
+    .hero { padding: 60px 0 70px; background: radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.18), transparent 55%); }
+    .h-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(30px, 4.5vw, 50px); line-height: 1.15; margin: 14px 0 16px; }
+    .select-box {
+      width: 100%; padding: 14px 16px; border-radius: 10px;
+      background: #09090D; color: #fff; border: 1px solid var(--gold);
+      font-size: 13px; font-weight: 800; letter-spacing: 1px;
+      margin: 8px 0 18px; cursor: pointer;
+    }
+    .est-box { background: #09090D; border: 1px solid #25252D; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .est-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1C1C22; font-size: 13px; }
+    .est-row:last-child { border: none; }
+
+    /* Sections & Grids */
+    section { padding: 65px 0; }
+    .alt { background: #0D0D11; border-top: 1px solid #1E1E26; border-bottom: 1px solid #1E1E26; }
+    .sec-title { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .sec-title h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 6px 0 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .price-big { font-size: 36px; font-weight: 800; margin: 10px 0; }
+    .strike { text-decoration: line-through; color: #71717A; font-size: 18px; margin-right: 6px; }
+    .save-pill {
+      background: rgba(34, 197, 94, 0.16); color: #4ADE80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      font-size: 10px; font-weight: 800; padding: 3px 8px;
+      border-radius: 6px; display: inline-block;
+    }
+    ul.list { list-style: none; margin: 16px 0 24px; font-size: 12px; color: #D4D4D8; }
+    ul.list li { margin-bottom: 9px; }
+
+    /* Scroll Reveal */
+    .rev { opacity: 0; transform: translateY(24px); transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+    .rev.show { opacity: 1; transform: translateY(0); }
+
+    /* Before/After Slider */
+    .ba { position: relative; height: 320px; border-radius: 16px; overflow: hidden; border: 1px solid var(--gold); user-select: none; touch-action: none; }
+    .ba-side { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+    .ba-b { background: #18181F; color: #A1A1AA; }
+    .ba-a { background: linear-gradient(135deg, #0B0B0E, #241D0B); width: 50%; overflow: hidden; border-right: 3px solid var(--gold); }
+    .ba-bar { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--gold); cursor: ew-resize; }
+    .ba-dot {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold); color: #000;
+      display: flex; align-items: center; justify-content: center; font-weight: 900;
+    }
+
+    /* FAQ */
+    details.faq { margin-bottom: 12px; cursor: pointer; }
+    details.faq summary { font-weight: 800; font-size: 13px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.faq p { margin-top: 12px; font-size: 12px; color: #D4D4D8; }
+
+    /* Floating WhatsApp - MOVED TO BOTTOM-LEFT CORNER */
+    .wa-float { position: fixed; bottom: 84px; left: 16px; z-index: 55; }
+    .wa-win {
+      width: 295px; background: #14141A; border: 1px solid var(--gold);
+      border-radius: 14px; overflow: hidden; margin-bottom: 10px;
+      display: none; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+    .wa-win.open { display: block; }
+    .wa-top { background: #075E54; padding: 12px 14px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
+    .wa-mid { padding: 12px; background: #0B141A; font-size: 11px; }
+    .wa-chip {
+      background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold);
+      color: var(--gold); padding: 5px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 800; margin: 3px 2px;
+    }
+    .wa-bot { display: flex; gap: 6px; padding: 8px; background: #14141A; }
+    .wa-bot input {
+      flex: 1; padding: 8px; border-radius: 6px;
+      background: #08080A; border: 1px solid #333; color: #fff;
+      font-size: 11px; text-transform: none;
+    }
+    .wa-pill {
+      background: #25D366; color: #000; font-weight: 800;
+      padding: 12px 18px; border-radius: 999px; font-size: 12px;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .mob-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: #0B0B0F; border-top: 1px solid var(--gold);
+      padding: 10px 12px; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px;
+    }
+    .modal {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal input {
+      width: 100%; padding: 11px; margin: 6px 0 14px;
+      border-radius: 8px; background: #08080A; border: 1px solid #333;
+      color: #fff; font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .h-grid, .g3, .g4 { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .mob-bar { display: grid; }
+      .brand-logo { height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-bar"></div>
+
+  <div class="topbar">
+    <div class="wrap flex-b">
+      <div>● SURREY CENTRAL STUDIO • BY APPOINTMENT</div>
+      <div>
+        <span class="gold">★★★★★ 5.0 GOOGLE (100+ REVIEWS)</span> •
+        <a href="tel:2363327202"><strong>(236) 332-7202</strong></a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap flex-b">
+      <a href="https://goatgarage.ca/#" class="brand-box">
+        <!-- GOAT GARAGE BLENDED LOGO (shows logo.png when uploaded, falls back to SVG emblem) -->
+        <div class="brand-photo">
+          <img src="./GOAT GARAGE _ WE BAPTIZE CARS • LUXURY DETAILING, CERAMIC COATING &amp; PPF SURREY_files/logo.png" alt="GOAT GARAGE Logo" onerror="this.parentElement.style.display='none'" onload="document.getElementById('brand-svg').style.display='none'">
+        </div>
+        <svg id="brand-svg" class="brand-logo" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" aria-label="GOAT GARAGE LOGO" style="display: none;">
+          <defs>
+            <lineargradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3D06B"></stop>
+              <stop offset="50%" stop-color="#D4AF37"></stop>
+              <stop offset="100%" stop-color="#996515"></stop>
+            </lineargradient>
+          </defs>
+          <!-- Left Wrench -->
+          <path d="M35 55 C20 55 15 68 25 76 L36 68 L44 74 L35 84 C46 90 58 82 58 72 L85 72 L85 62 L58 62 C55 56 45 55 35 55 Z" fill="url(#goldGrad)"></path>
+          <!-- Right Wrench -->
+          <path d="M185 55 C200 55 205 68 195 76 L184 68 L176 74 L185 84 C174 90 162 82 162 72 L135 72 L135 62 L162 62 C165 56 175 55 185 55 Z" fill="url(#goldGrad)"></path>
+          <!-- Horns -->
+          <path d="M98 42 C85 15 62 10 52 24 C66 20 82 28 90 48 Z" fill="url(#goldGrad)"></path>
+          <path d="M122 42 C135 15 158 10 168 24 C154 20 138 28 130 48 Z" fill="url(#goldGrad)"></path>
+          <!-- Ears -->
+          <path d="M88 48 L68 42 L82 56 Z" fill="url(#goldGrad)"></path>
+          <path d="M132 48 L152 42 L138 56 Z" fill="url(#goldGrad)"></path>
+          <!-- Goat Head -->
+          <path d="M86 46 L134 46 L126 84 L110 98 L94 84 Z" fill="url(#goldGrad)"></path>
+          <!-- Eyes -->
+          <polygon points="94,60 104,63 95,66" fill="#B91C1C"></polygon>
+          <polygon points="126,60 116,63 125,66" fill="#B91C1C"></polygon>
+          <!-- Snout & Beard -->
+          <path d="M104 82 L116 82 L110 88 Z" fill="#08080A"></path>
+          <path d="M104 96 L110 115 L116 96 Z" fill="url(#goldGrad)"></path>
+        </svg>
+        <div>
+          <strong class="disp" style="font-size:20px; letter-spacing:1.8px; display:block; line-height:1.1;">GOAT GARAGE</strong>
+          <span class="gold" style="font-size:10px; font-weight:800; letter-spacing:2.5px; display:block;">WE BAPTIZE CARS</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="https://goatgarage.ca/#packages">PACKAGES</a>
+        <a href="https://goatgarage.ca/#ceramic">CERAMIC ($799)</a>
+        <a href="https://goatgarage.ca/#ppf">PPF &amp; ADD-ONS</a>
+        <a href="https://goatgarage.ca/#reviews">100+ REVIEWS</a>
+        <a href="https://goatgarage.ca/#faq">FAQ</a>
+      </nav>
+      <button onclick="openBook('GENERAL STUDIO INSPECTION')" class="btn gold-bg" fdprocessedid="ctey0l">BOOK NOW</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap h-grid">
+      <div class="rev show">
+        <span class="gold" style="font-size:11px; font-weight:800; letter-spacing:2px;">WE BAPTIZE CARS • SURREY CENTRAL</span>
+        <h1>LUXURY DETAILING, <span class="gold-shimmer">CERAMIC COATING</span> &amp; PPF PROTECTION.</h1>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:22px;">BUILT TO CLEAN, CORRECT &amp; PROTECT REAL VEHICLES IN SURREY &amp; LOWER MAINLAND.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button onclick="openBook('CERAMIC COATING + 1-STEP CORRECTION ($799)')" class="btn gold-bg" fdprocessedid="lgpmh">CERAMIC SPECIAL — $799</button>
+          <a href="https://www.google.com/maps/place/Goat+Garage/@49.1936696,-122.8406157,17z/data=!4m8!3m7!1s0x5485d7760c35cf5d:0xd4570fa88cfc1484!8m2!3d49.1936661!4d-122.8380408!9m1!1b1!16s%2Fg%2F11yt3bkfxb?entry=ttu" target="_blank" class="btn btn-out">★ 100+ GOOGLE REVIEWS</a>
+        </div>
+      </div>
+
+      <div class="card rev show">
+        <h3>INSTANT RATE CALCULATOR</h3>
+        <p style="font-size:11px; color:var(--muted); margin-top:4px;">SELECT VEHICLE SIZE TO REVEAL RATES &amp; $50 COMBO DISCOUNT</p>
+        <select id="vehicle-dropdown" class="select-box" onchange="updateVehicle(this.value)" fdprocessedid="13zhzm">
+          <option value="" disabled="" selected="">-- SELECT YOUR VEHICLE SIZE --</option>
+          <option value="sedan">SEDAN / COUPE</option>
+          <option value="midsuv">MID-SIZE SUV</option>
+          <option value="largesuv">7-SEATER / LARGE SUV</option>
+          <option value="truck">PICKUP TRUCK</option>
+        </select>
+
+        <div id="hero-rates" class="est-box" style="display:none;">
+          <div class="est-row"><span>INTERIOR RESET</span><strong id="h-int" class="gold">$210</strong></div>
+          <div class="est-row"><span>EXTERIOR DETAIL</span><strong id="h-ext">$130</strong></div>
+          <div class="est-row">
+            <span>FULL IN &amp; OUT COMBO <span class="save-pill">$50 OFF</span></span>
+            <div><span id="h-old" class="strike">$340</span><strong id="h-combo" class="gold" style="font-size:18px;">$290</strong></div>
+          </div>
+        </div>
+        <button onclick="bookCurrentCombo()" class="btn gold-bg" style="width:100%;" fdprocessedid="uquhbi">BOOK ON WHATSAPP →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="alt">
+    <div class="wrap">
+      <div class="sec-title rev">
+        <span class="gold" style="font-size:11px; font-weight:800; letter-spacing:2px;">SELECT VEHICLE TO VIEW RATES</span>
+        <h2>DETAILING PACKAGES ($50 OFF COMBOS)</h2>
+        <div style="max-width:360px; margin:16px auto 0;">
+          <select id="pkg-dropdown" class="select-box" onchange="updateVehicle(this.value)" fdprocessedid="c1fx6d">
+            <option value="" disabled="" selected="">-- CHOOSE VEHICLE TYPE --</option>
+            <option value="sedan">SEDAN / COUPE</option>
+            <option value="midsuv">MID-SIZE SUV</option>
+            <option value="largesuv">7-SEATER / LARGE SUV</option>
+            <option value="truck">PICKUP TRUCK</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="g3 rev">
+        <div class="card">
+          <span class="gold" style="font-size:10px; font-weight:800;">STAGE 01 • EXTERIOR</span>
+          <h3>EXTERIOR DETAIL</h3>
+          <div class="price-big"><span id="p-ext">SELECT CAR</span> <span id="lbl-1" class="gold" style="font-size:12px;"></span></div>
+          <ul class="list">
+            <li>✓ PH-NEUTRAL SNOW FOAM &amp; HAND WASH</li>
+            <li>✓ DEEP WHEEL, TIRE &amp; BARREL CLEANING</li>
+            <li>✓ DOOR JAMBS &amp; STREAK-FREE GLASS</li>
+          </ul>
+          <button onclick="openBook('EXTERIOR DETAIL - ' + vLabel + ' (' + document.getElementById('p-ext').textContent + ')')" class="btn btn-out" style="width:100%;" fdprocessedid="1a4pdg">BOOK EXTERIOR</button>
+        </div>
+
+        <div class="card" style="border:2px solid var(--gold);">
+          <span class="gold" style="font-size:10px; font-weight:800;">MOST POPULAR • CABIN RESET</span>
+          <h3>INTERIOR RESET</h3>
+          <div class="price-big gold"><span id="p-int">SELECT CAR</span> <span id="lbl-2" style="font-size:12px; color:#aaa;"></span></div>
+          <ul class="list">
+            <li>✓ FULL CABIN, TRUNK &amp; CREVICE VACUUM</li>
+            <li>✓ STEAM SANITIZATION &amp; LEATHER CARE</li>
+            <li>✓ CARPET &amp; SEAT SHAMPOO EXTRACTION</li>
+          </ul>
+          <button onclick="openBook('INTERIOR RESET - ' + vLabel + ' (' + document.getElementById('p-int').textContent + ')')" class="btn gold-bg" style="width:100%;" fdprocessedid="v9tsh">BOOK INTERIOR</button>
+        </div>
+
+        <div class="card">
+          <span class="save-pill">SAVE $50 AUTOMATICALLY</span>
+          <h3 style="margin-top:6px;">FULL IN &amp; OUT COMBO</h3>
+          <div class="price-big"><span id="p-old" class="strike"></span><span id="p-combo" class="gold">SELECT CAR</span></div>
+          <ul class="list">
+            <li>✓ COMPLETE INTERIOR + EXTERIOR INCLUDED</li>
+            <li>✓ $50 INSTANT COMBO DISCOUNT APPLIED</li>
+            <li>✓ HYDROPHOBIC PAINT GLOSS SEALANT</li>
+          </ul>
+          <button onclick="bookCurrentCombo()" class="btn btn-out" style="width:100%;" fdprocessedid="7bihej">BOOK $50 OFF COMBO</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ceramic">
+    <div class="wrap rev">
+      <div class="card" style="border:2px solid var(--gold); background:linear-gradient(135deg,#14141A,#09090D,#221B09);">
+        <div class="flex-b">
+          <div style="max-width:680px;">
+            <span class="gold" style="font-size:11px; font-weight:800; letter-spacing:2px;">SIGNATURE STUDIO SPECIAL</span>
+            <h2 style="font-size:clamp(26px,3.5vw,38px); margin:6px 0;">CERAMIC COATING — <span class="gold-shimmer">$799</span></h2>
+            <p class="gold" style="font-weight:800; font-size:14px; margin-bottom:10px;">INCLUDES 1-STEP MACHINE PAINT CORRECTION!</p>
+            <p style="font-size:13px; color:#D4D4D8;">INCLUDES IRON DECONTAMINATION, CLAY BAR TREATMENT, 1-STEP MACHINE POLISH TO REMOVE SWIRLS, AND PROFESSIONAL HYDROPHOBIC CERAMIC COATING.</p>
+          </div>
+          <div style="text-align:center; min-width:240px;">
+            <div style="font-size:48px; font-weight:800;" class="gold">$799</div>
+            <button onclick="openBook('CERAMIC COATING + 1-STEP PAINT CORRECTION ($799)')" class="btn gold-bg" style="width:100%; margin-top:10px;" fdprocessedid="rfxutdn">LOCK IN $799 SPECIAL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ppf" class="alt">
+    <div class="wrap">
+      <div class="sec-title rev">
+        <span class="gold" style="font-size:11px; font-weight:800; letter-spacing:2px;">PROTECTION &amp; STYLING</span>
+        <h2>PPF &amp; CUSTOM ADD-ONS</h2>
+      </div>
+      <div class="g4 rev">
+        <div class="card">
+          <h3>PARTIAL PPF</h3>
+          <div class="price-big" style="font-size:32px;">$1,199+</div>
+          <p style="font-size:12px; color:#ccc; margin-bottom:8px;">FRONT-END ROCK CHIP &amp; HIGHWAY PROTECTION.</p>
+          <p class="gold" style="font-size:10px; margin-bottom:16px;">*REST DEPENDS ON CAR &amp; KIND OF PPF.</p>
+          <button onclick="openBook('PARTIAL PPF QUOTE ($1,199+)')" class="btn btn-out" style="width:100%;" fdprocessedid="xivo4n">GET QUOTE</button>
+        </div>
+        <div class="card" style="border-color:var(--gold);">
+          <h3>FULL BODY PPF</h3>
+          <div class="price-big gold" style="font-size:32px;">$2,199+</div>
+          <p style="font-size:12px; color:#ccc; margin-bottom:8px;">COMPLETE SELF-HEALING FILM COVERAGE.</p>
+          <p class="gold" style="font-size:10px; margin-bottom:16px;">*REST DEPENDS ON CAR &amp; KIND OF PPF.</p>
+          <button onclick="openBook('FULL BODY PPF QUOTE ($2,199+)')" class="btn gold-bg" style="width:100%;" fdprocessedid="lct3s">GET QUOTE</button>
+        </div>
+        <div class="card">
+          <h3>HEADLIGHT RESTORATION</h3>
+          <div class="price-big" style="font-size:32px;">$69 <span style="font-size:12px; color:#aaa;">/ EACH</span></div>
+          <p style="font-size:12px; color:#ccc; margin-bottom:24px;">REMOVES YELLOWING &amp; OXIDATION WITH UV SEALANT.</p>
+          <button onclick="openBook('HEADLIGHT RESTORATION ($69 EACH)')" class="btn btn-out" style="width:100%;" fdprocessedid="1uz9g2">BOOK NOW</button>
+        </div>
+        <div class="card">
+          <h3>LOGO BLACKOUTS</h3>
+          <div class="price-big" style="font-size:24px;">CUSTOM QUOTE</div>
+          <p style="font-size:12px; color:#ccc; margin-bottom:24px;">GLOSS BLACK OR SATIN STEALTH EMBLEM BLACKOUTS.</p>
+          <button onclick="openBook('LOGO &amp; EMBLEM BLACKOUT QUOTE')" class="btn btn-out" style="width:100%;" fdprocessedid="g5tsd9">ASK QUOTE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap rev">
+      <div class="sec-title">
+        <span class="gold" style="font-size:11px; font-weight:800; letter-spacing:2px;">★★★★★ 5.0 RATING ON GOOGLE</span>
+        <h2>100+ VERIFIED GOOGLE REVIEWS</h2>
+      </div>
+      <div class="g3" style="margin-bottom:30px;">
+        <div class="card">
+          <div class="gold" style="margin-bottom:10px;">★★★★★</div>
+          <p style="font-size:12px; color:#E4E4E7; margin-bottom:14px;">"GOT THE $799 CERAMIC COATING + 1-STEP CORRECTION DONE. MIRROR GLOSS IS UNREAL. BEST STUDIO IN SURREY!"</p>
+          <strong style="font-size:12px;">— HARPREET S. (GOOGLE REVIEW)</strong>
+        </div>
+        <div class="card">
+          <div class="gold" style="margin-bottom:10px;">★★★★★</div>
+          <p style="font-size:12px; color:#E4E4E7; margin-bottom:14px;">"BOOKED THE FULL COMBO &amp; HEADLIGHT RESTORATION ($69). CAR LOOKS BRAND NEW INSIDE AND OUT!"</p>
+          <strong style="font-size:12px;">— MANDEEP K. (GOOGLE REVIEW)</strong>
+        </div>
+        <div class="card">
+          <div class="gold" style="margin-bottom:10px;">★★★★★</div>
+          <p style="font-size:12px; color:#E4E4E7; margin-bottom:14px;">"PARTIAL PPF &amp; LOGO BLACKOUTS DONE CLEANLY WITH ZERO BUBBLES. HONEST PRICING IN SURREY CENTRAL."</p>
+          <strong style="font-size:12px;">— JASON T. (GOOGLE REVIEW)</strong>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <a href="https://www.google.com/maps/place/Goat+Garage/@49.1936696,-122.8406157,17z/data=!4m8!3m7!1s0x5485d7760c35cf5d:0xd4570fa88cfc1484!8m2!3d49.1936661!4d-122.8380408!9m1!1b1!16s%2Fg%2F11yt3bkfxb?entry=ttu" target="_blank" class="btn gold-bg">★ READ ALL 100+ GOOGLE REVIEWS →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap rev" style="max-width:850px;">
+      <div class="sec-title"><h2>DRAG TO COMPARE BEFORE &amp; AFTER</h2></div>
+      <div id="ba" class="ba">
+        <div class="ba-side ba-b"><span style="font-size:11px;">BEFORE • SWIRLS &amp; HAZE</span><h3 style="margin-top:8px;">DULL OXIDIZED PAINT</h3></div>
+        <div id="ba-a" class="ba-side ba-a"><div style="min-width:260px;"><span class="gold" style="font-size:11px; font-weight:800;">AFTER • GOAT GARAGE</span><h3 style="margin-top:8px;">MIRROR GLOSS &amp; CERAMIC</h3></div></div>
+        <div id="ba-bar" class="ba-bar"><div class="ba-dot">↔</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap rev" style="max-width:800px;">
+      <div class="sec-title"><h2>FREQUENTLY ASKED QUESTIONS</h2></div>
+      <details class="card faq" open="">
+        <summary>WHAT IS INCLUDED IN THE $799 CERAMIC COATING SPECIAL? <span class="gold">+</span></summary>
+        <p>OUR $799 PACKAGE INCLUDES FULL EXTERIOR DECONTAMINATION, IRON REMOVER &amp; CLAY BAR TREATMENT, A 1-STEP MACHINE PAINT CORRECTION TO REMOVE LIGHT SWIRLS, AND PROFESSIONAL CERAMIC COATING.</p>
+      </details>
+      <details class="card faq">
+        <summary>HOW DOES THE $50 OFF FULL COMBO WORK? <span class="gold">+</span></summary>
+        <p>SELECT YOUR VEHICLE SIZE FROM THE DROPDOWN AND WE AUTOMATICALLY DEDUCT $50 OFF THE COMBINED INTERIOR + EXTERIOR PRICE (SEDAN $290, MID-SIZE SUV $340, 7-SEATER SUV $380, PICKUP TRUCK $310).</p>
+      </details>
+      <details class="card faq">
+        <summary>HOW IS PARTIAL ($1,199+) VS FULL PPF ($2,199+) PRICED? <span class="gold">+</span></summary>
+        <p>PARTIAL PPF STARTS AT $1,199 AND FULL BODY PPF STARTS AT $2,199. REST DEPENDS ON CAR SIZE, BODY PANELS, AND KIND OF PPF FILM CHOSEN.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer style="padding:30px 0; border-top:1px solid #222; font-size:12px; color:#aaa;">
+    <div class="wrap flex-b">
+      <div><strong style="color:#fff;">GOAT GARAGE</strong> — WE BAPTIZE CARS • SURREY CENTRAL, BC • (236) 332-7202</div>
+      <div>© 2026 GOAT GARAGE. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mob-bar">
+    <a href="tel:2363327202" class="btn btn-out" style="padding:10px 6px; font-size:11px;">CALL</a>
+    <a href="https://wa.me/12363327202" target="_blank" class="btn" style="background:#25D366; color:#000; padding:10px 6px; font-size:11px;">WHATSAPP</a>
+    <button onclick="openBook('MOBILE QUICK BOOKING')" class="btn gold-bg" style="padding:10px 6px; font-size:11px;">BOOK NOW</button>
+  </div>
+
+  <!-- Floating WhatsApp Chat (BOTTOM-LEFT CORNER) -->
+  <div class="wa-float">
+    <div id="wa-win" class="wa-win">
+      <div class="wa-top"><span>GOAT GARAGE WHATSAPP</span><button onclick="toggleWa()" style="background:none; color:#fff;">✕</button></div>
+      <div class="wa-mid">
+        <p style="background:#1F2C34; padding:9px; border-radius:8px; margin-bottom:8px;">SAT SRI AKAL / HI! HOW CAN WE HELP WITH YOUR CAR?</p>
+        <button onclick="sendWa('HI! I WANT TO BOOK THE $799 CERAMIC COATING + 1-STEP CORRECTION.')" class="wa-chip">CERAMIC $799</button>
+        <button onclick="sendWa('HI! I WANT TO BOOK THE $50 OFF FULL COMBO DETAIL.')" class="wa-chip">$50 OFF COMBO</button>
+        <button onclick="sendWa('HI! I NEED A PPF QUOTE (PARTIAL / FULL).')" class="wa-chip">PPF QUOTE</button>
+        <button onclick="sendWa('HI! INTERESTED IN HEADLIGHT RESTORATION ($69) / BLACKOUTS.')" class="wa-chip">HEADLIGHTS / BLACKOUT</button>
+      </div>
+      <div class="wa-bot">
+        <input id="wa-inp" type="text" placeholder="Type message..." onkeypress="if(event.key==='Enter') sendCustomWa()">
+        <button onclick="sendCustomWa()" style="background:#25D366; color:#000; font-weight:800; padding:6px 10px; border-radius:6px; font-size:11px;">SEND</button>
+      </div>
+    </div>
+    <button onclick="toggleWa()" class="wa-pill" fdprocessedid="bzovc">💬 WHATSAPP CHAT</button>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="card" style="max-width:410px; width:100%; position:relative;">
+      <button onclick="closeBook()" style="position:absolute; top:12px; right:14px; background:none; color:#fff; font-size:18px;">✕</button>
+      <h3 style="margin-bottom:12px;">BOOK VIA WHATSAPP</h3>
+      <form onsubmit="submitBook(event)">
+        <label style="font-size:11px; color:#aaa;">SERVICE</label>
+        <input id="b-srv" type="text" readonly="" style="color:#D4AF37; font-weight:800;">
+        <label style="font-size:11px; color:#aaa;">YOUR NAME</label>
+        <input id="b-name" type="text" required="" placeholder="E.G. GURPREET SINGH">
+        <label style="font-size:11px; color:#aaa;">VEHICLE YEAR, MAKE &amp; MODEL</label>
+        <input id="b-car" type="text" required="" placeholder="E.G. 2023 BMW X5">
+        <button type="submit" class="btn gold-bg" style="width:100%;">SEND TO WHATSAPP →</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WA = "12363327202";
+    const data = {
+      sedan:    { label: "SEDAN / COUPE", int: 210, ext: 130 },
+      midsuv:   { label: "MID-SIZE SUV", int: 250, ext: 140 },
+      largesuv: { label: "7-SEATER / LARGE SUV", int: 280, ext: 150 },
+      truck:    { label: "PICKUP TRUCK", int: 210, ext: 150 }
+    };
+    let vKey = "";
+    let vLabel = "VEHICLE NOT SELECTED";
+
+    function updateVehicle(val) {
+      if (!data[val]) return;
+      vKey = val;
+      const d = data[val];
+      vLabel = d.label;
+      const orig = d.int + d.ext;
+      const combo = orig - 50;
+
+      document.getElementById("vehicle-dropdown").value = val;
+      document.getElementById("pkg-dropdown").value = val;
+      document.getElementById("hero-rates").style.display = "block";
+
+      document.getElementById("h-int").textContent = "$" + d.int;
+      document.getElementById("h-ext").textContent = "$" + d.ext;
+      document.getElementById("h-old").textContent = "$" + orig;
+      document.getElementById("h-combo").textContent = "$" + combo;
+
+      document.getElementById("p-ext").textContent = "$" + d.ext;
+      document.getElementById("p-int").textContent = "$" + d.int;
+      document.getElementById("p-old").textContent = "$" + orig;
+      document.getElementById("p-combo").textContent = "$" + combo;
+      document.getElementById("lbl-1").textContent = d.label;
+      document.getElementById("lbl-2").textContent = d.label;
+    }
+
+    function bookCurrentCombo() {
+      if (!vKey) {
+        openBook("FULL IN & OUT COMBO ($50 OFF SPECIAL)");
+        return;
+      }
+      const d = data[vKey];
+      const combo = (d.int + d.ext) - 50;
+      openBook("FULL COMBO ($50 OFF) - " + d.label + " ($" + combo + ")");
+    }
+
+    function openBook(s) {
+      document.getElementById("b-srv").value = s;
+      document.getElementById("modal").classList.add("open");
+    }
+    function closeBook() {
+      document.getElementById("modal").classList.remove("open");
+    }
+    function submitBook(e) {
+      e.preventDefault();
+      const msg = "HI GOAT GARAGE! BOOKING REQUEST:\n• SERVICE: " + document.getElementById("b-srv").value + "\n• NAME: " + document.getElementById("b-name").value + "\n• VEHICLE: " + document.getElementById("b-car").value;
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+      closeBook();
+    }
+    function toggleWa() {
+      document.getElementById("wa-win").classList.toggle("open");
+    }
+    function sendWa(t) {
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(t), "_blank");
+    }
+    function sendCustomWa() {
+      const i = document.getElementById("wa-inp");
+      if (!i.value.trim()) return;
+      sendWa(i.value.trim());
+      i.value = "";
+    }
+
+    window.addEventListener("scroll", function() {
+      const h = document.documentElement;
+      document.getElementById("scroll-bar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+    });
+    const obs = new IntersectionObserver(function(es) {
+      es.forEach(function(e) {
+        if (e.isIntersecting) e.target.classList.add("show");
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".rev").forEach(function(el) { obs.observe(el); });
+
+    const ba = document.getElementById("ba");
+    const baA = document.getElementById("ba-a");
+    const baB = document.getElementById("ba-bar");
+    let drag = false;
+    function slide(x) {
+      const r = ba.getBoundingClientRect();
+      const p = Math.max(5, Math.min(95, ((x - r.left) / r.width) * 100));
+      baA.style.width = p + "%";
+      baB.style.left = p + "%";
+    }
+    ba.addEventListener("mousedown", function() { drag = true; });
+    window.addEventListener("mouseup", function() { drag = false; });
+    window.addEventListener("mousemove", function(e) { if (drag) slide(e.clientX); });
+    ba.addEventListener("touchmove", function(e) { slide(e.touches[0].clientX); });
+  </script>
+
+
+<script async="" src="./GOAT GARAGE _ WE BAPTIZE CARS • LUXURY DETAILING, CERAMIC COATING &amp; PPF SURREY_files/ar" data-netlify-deploy-id="6b0657882c67227715a2d8a5" data-netlify-site-id="dd42f9f5-1222-43fd-ab4f-8f69be6a1f44" data-agent-runner-id="6b06572bd59122db32071741"></script>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
